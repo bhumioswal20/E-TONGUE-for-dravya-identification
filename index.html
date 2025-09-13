@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pranrasa - E Tongue</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      font-family: Arial, sans-serif;
+      background-color: #f5f5dc; /* beige background */
+    }
+
+    img.logo {
+      height: 75vh; /* ~3/4 page height */
+      width: auto;
+      cursor: pointer;
+      margin-bottom: 20px;
+    }
+
+    h1.product-name {
+      font-size: 36px;
+      color: #013301; /* very dark green */
+      cursor: pointer;
+      margin: 0;
+    }
+
+    p.tagline {
+      font-size: 18px;
+      color: #004d00; /* very dark green */
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Clickable Logo -->
+  <img src="logo.png" alt="Pranrasa Logo" class="logo" onclick="goToLogin()">
+
+  <!-- Product Name -->
+  <h1 class="product-name" onclick="goToLogin()">Pranrasa - E Tongue</h1>
+
+  <!-- Tagline -->
+  <p class="tagline">Detect flavors like never before!</p>
+
+  <script>
+    function goToLogin() {
+      window.location.href = "login.html"; // opens login page
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pranrasa E-Tongue - Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Roboto&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      background: url('background-leaves.jpg') no-repeat center center/cover;
+      position: relative;
+    }
+
+    body::after {
+      content: "";
+      position: absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background-color: rgba(255,255,245,0.78);
+      z-index: 0;
+    }
+
+    nav {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      background-color: rgba(240, 255, 240, 0.85);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    nav h1 {
+      font-family: 'Playfair Display', serif;
+      color: #1b3a1a;
+      font-size: 28px;
+      margin: 0;
+    }
+
+    nav .welcome {
+      font-size: 18px;
+      color: #1b3a1a;
+      font-style: italic;
+    }
+
+    .main-content {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      display: flex;
+      justify-content: space-between;
+      padding: 20px;
+    }
+
+    .left-column {
+      width: 48%;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .box {
+      background-color: rgba(255, 255, 240, 0.85);
+      backdrop-filter: blur(12px);
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .box h3 {
+      font-family: 'Playfair Display', serif;
+      color: #1b3a1a;
+      margin-bottom: 15px;
+      font-size: 24px;
+    }
+
+    .box p {
+      font-size: 16px;
+      color: #1b3a1a;
+      line-height: 1.5;
+    }
+
+    .right-column {
+      width: 48%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      background-color: rgba(255, 255, 240, 0.85);
+      backdrop-filter: blur(12px);
+      padding: 40px 60px;
+      border-radius: 25px;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+      text-align: center;
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .card h2 {
+      font-family: 'Playfair Display', serif;
+      color: #1b3a1a;
+      margin-bottom: 25px;
+      font-size: 32px;
+    }
+
+    .card button {
+      padding: 14px 30px;
+      font-size: 18px;
+      border-radius: 15px;
+      border: none;
+      background-color: #3b5f3b;
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s;
+    }
+
+    .card button:hover {
+      background-color: #264d26;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      font-size: 14px;
+      color: #1b3a1a;
+      font-style: italic;
+      padding: 15px 0;
+      background-color: transparent; /* completely transparent */
+      box-shadow: none;
+      border: none;
+      margin-top: auto; /* push footer to bottom */
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <h1>Pranrasa E-Tongue</h1>
+    <div class="welcome" id="welcomeText"></div>
+  </nav>
+
+  <div class="main-content">
+    <div class="left-column">
+      <div class="box">
+        <h3>Ministry of Ayush</h3>
+        <p>The Ministry of Ayush, established on November 9, 2014, aims to revive and promote India's ancient medical systems. Initially formed as the Department of ISM&H (Indian Systems of Medicine and Homoeopathy), it was later renamed to include Yoga and Naturopathy. The Ministry's mission is to ensure the optimal development and propagation of these systems of healthcare, making them accessible and affordable to the masses.</p>
+      </div>
+      <div class="box">
+        <h3>What is Dravya?</h3>
+        <p>In Ayurveda, 'Dravya' refers to the substances or materials that possess inherent qualities (Gunas) and actions (Karmas). These substances are the foundation of Ayurvedic pharmacology and are classified into various categories based on their properties and effects on the body. Understanding Dravya is essential for formulating effective Ayurvedic treatments.</p>
+      </div>
+    </div>
+
+    <div class="right-column">
+      <div class="card">
+        <h2>Start Taste Detection</h2>
+        <p>Place the sample on the sensor and click detect.</p>
+        <button onclick="detectTaste()">Detect Taste</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Powered by Ministry of Ayush
+  </footer>
+
+  <script>
+    const username = localStorage.getItem("username");
+    if(username) {
+      document.getElementById("welcomeText").innerText = `Welcome, ${username}`;
+    } else {
+      document.getElementById("welcomeText").innerText = "Welcome!";
+    }
+
+    function detectTaste() {
+      alert("Taste detection started! (AI/ML integration coming soon)");
+    }
+  </script>
+
+</body>
+</html>
