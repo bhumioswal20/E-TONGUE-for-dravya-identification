@@ -145,10 +145,10 @@
       color: #1b3a1a;
       font-style: italic;
       padding: 15px 0;
-      background-color: transparent; /* completely transparent */
+      background-color: transparent;
       box-shadow: none;
       border: none;
-      margin-top: auto; /* push footer to bottom */
+      margin-top: auto;
     }
   </style>
 </head>
@@ -175,7 +175,7 @@
       <div class="card">
         <h2>Start Taste Detection</h2>
         <p>Place the sample on the sensor and click detect.</p>
-        <button onclick="detectTaste()">Detect Taste</button>
+        <button type="button" onclick="detectTaste()">Detect Taste</button>
       </div>
     </div>
   </div>
@@ -185,6 +185,7 @@
   </footer>
 
   <script>
+    // Show welcome text from localStorage
     const username = localStorage.getItem("username");
     if(username) {
       document.getElementById("welcomeText").innerText = `Welcome, ${username}`;
@@ -192,8 +193,10 @@
       document.getElementById("welcomeText").innerText = "Welcome!";
     }
 
+    // Redirect to ml.html on button click
     function detectTaste() {
-      alert("Taste detection started! (AI/ML integration coming soon)");
+      window.location.href = "ml.html"; 
+      // If you prefer new tab: window.open("ml.html", "_blank");
     }
   </script>
 
